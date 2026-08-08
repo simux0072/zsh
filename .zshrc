@@ -12,8 +12,8 @@
 # # Helpful aliases
 # alias c='clear'                                                        # clear terminal
 # alias l='eza -lh --icons=auto'                                         # long list
-alias l='eza -1 --icons=auto'                                         # short list
-alias ls='eza -lha --icons=auto --sort=name --group-directories-first' # long list all
+# alias ls='eza -1 --icons=auto'                                         # short list
+# alias ll='eza -lha --icons=auto --sort=name --group-directories-first' # long list all
 # alias ld='eza -lhD --icons=auto'                                       # long list dirs
 # alias lt='eza --icons=auto --tree'                                     # list folder as tree
 # alias un='$aurhelper -Rns'                                             # uninstall package
@@ -38,23 +38,28 @@ alias ls='eza -lha --icons=auto --sort=name --group-directories-first' # long li
 #  This is your file 
 # Add your configurations here
 export EDITOR=nvim
-# export EDITOR=code
+export VISUAL=nvim
 
 # unset -f command_not_found_handler # Uncomment to prevent searching for commands not found in package manager
 
-export ROCM_PATH=/opt/rocm
-export HSA_OVERRIDE_GFX_VERSION=12.0.1
-export PATH=$PATH:/home/defalt/.config/github/AMDMIGraphX/build/lib:/opt/rocm/bin
-export PYTHONPATH=$PYTHONPATH:/home/defalt/.config/github/AMDMIGraphX/build/lib
-export LD_LIBRARY_PATH=/home/defalt/.config/github/AMDMIGraphX/build/lib
+# Preserve the personal eza navigation aliases from the previous setup.
+# The guard keeps the standard ls aliases usable until eza is installed.
+if command -v eza >/dev/null 2>&1; then
+    alias l='eza -1 --icons=auto'
+    alias ls='eza -lha --icons=auto --sort=name --group-directories-first'
+fi
 
-# opencode
-export PATH=/home/defalt/.opencode/bin:$PATH
+if command -v devhelp >/dev/null 2>&1; then
+    alias dh='devhelp'
+fi
 
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+# Correct the previous command after a typo. `fk` is the shorter equivalent.
+if command -v thefuck >/dev/null 2>&1; then
+    eval "$(thefuck --alias)"
+    eval "$(thefuck --alias fk)"
+fi
 
-export TERM=xterm-kitty
-# bun completions
-[ -s "/home/defalt/.bun/_bun" ] && source "/home/defalt/.bun/_bun"
+# Use zoxide's ranked directory database for the cd command.
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init --cmd cd zsh)"
+fi
