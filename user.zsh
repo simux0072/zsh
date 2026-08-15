@@ -1,11 +1,24 @@
 #  Startup 
 # Commands to execute on startup (before the prompt is shown)
 
-# Tmux plugin configuration. These must be set before Oh My Zsh loads.
-ZSH_TMUX_AUTOSTART=true
-ZSH_TMUX_AUTOCONNECT=true
-ZSH_TMUX_AUTOQUIT=true
-ZSH_TMUX_FIXTERM=true
+# Personal tmux behavior from ~/Github/zsh. These variables must be defined
+# before Oh My Zsh loads its tmux plugin. Do not auto-attach when SSH itself
+# was launched from a tmux pane: attaching the same server inside one of its
+# own panes creates a recursive display and corrupts the terminal scroll area.
+case ${TERM:-} in
+    tmux*|screen*)
+        ZSH_TMUX_AUTOSTART=false
+        ZSH_TMUX_AUTOCONNECT=false
+        ZSH_TMUX_AUTOQUIT=false
+        ZSH_TMUX_FIXTERM=false
+        ;;
+    *)
+        ZSH_TMUX_AUTOSTART=true
+        ZSH_TMUX_AUTOCONNECT=true
+        ZSH_TMUX_AUTOQUIT=true
+        ZSH_TMUX_FIXTERM=true
+        ;;
+esac
 ZSH_TMUX_UNICODE=true
 # Check if the interactive shell option is set
 if [[ $- == *i* ]]; then

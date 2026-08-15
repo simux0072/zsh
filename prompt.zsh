@@ -1,12 +1,16 @@
-# Add you own custom prompt here
+# Termius can disagree with Linux about the display width of Nerd Font glyphs.
+# Use a width-safe HyDE-coloured Starship prompt for SSH and tmux panes. Local
+# HyDE sessions outside tmux still fall through to the current HyDE prompt.
+typeset _remote_mosh_session=
+if [[ -r "/proc/${PPID}/comm" ]] && [[ "$(<"/proc/${PPID}/comm")" == "mosh-server" ]]; then
+    _remote_mosh_session=1
+fi
 
-return 1 # TODO <--- Comment out or REMOVE this line to disable HyDE's prompt
-#! As long as this file returns non-zero, HyDE will ignore this file!
-#! return 0 will lead to no prompt being loaded
+if [[ -n "${SSH_CONNECTION:-}" || -n "${SSH_TTY:-}" || -n "${TMUX:-}" || -n "${MOSH_SESSION:-}" || -n "${_remote_mosh_session}" ]]; then
+    export STARSHIP_CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/starship"
+    export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/starship/ssh.toml"
+    eval "$(starship init zsh)"
+    return 0
+fi
 
-# ================================================================
-# Your custom prompt goes here
-
-# eval "$(starship init zsh)"
-# export STARSHIP_CACHE=$XDG_CACHE_HOME/starship
-# export STARSHIP_CONFIG=$XDG_CONFIG_HOME/starship/starship.toml
+return 1
